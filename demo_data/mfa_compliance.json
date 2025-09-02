@@ -1,0 +1,142 @@
+{
+  "type": "mfa_compliance_audit",
+  "version": "1.0",
+  "audit_date": "2024-08-20T12:00:00Z",
+  "organization": {
+    "name": "Example Corp",
+    "domain": "example.com",
+    "total_users": 150,
+    "total_active_users": 142,
+    "compliance_policy": {
+      "mfa_required": true,
+      "mfa_enforcement_date": "2024-06-01T00:00:00Z",
+      "grace_period_days": 30,
+      "allowed_mfa_methods": ["totp", "sms", "hardware_key", "push_notification"],
+      "admin_mfa_required": true,
+      "privileged_account_mfa_required": true
+    }
+  },
+  "user_compliance": [
+    {
+      "user_id": "user_001",
+      "email": "john.doe@example.com",
+      "username": "john.doe",
+      "role": "admin",
+      "department": "IT",
+      "mfa_enabled": true,
+      "mfa_methods": ["totp", "hardware_key"],
+      "last_mfa_setup": "2024-05-15T10:30:00Z",
+      "last_login": "2024-08-20T08:15:00Z",
+      "compliance_status": "COMPLIANT"
+    },
+    {
+      "user_id": "user_002", 
+      "email": "jane.smith@example.com",
+      "username": "jane.smith",
+      "role": "developer",
+      "department": "Engineering",
+      "mfa_enabled": true,
+      "mfa_methods": ["totp"],
+      "last_mfa_setup": "2024-06-10T14:22:00Z",
+      "last_login": "2024-08-19T16:45:00Z",
+      "compliance_status": "COMPLIANT"
+    },
+    {
+      "user_id": "user_003",
+      "email": "bob.wilson@example.com", 
+      "username": "bob.wilson",
+      "role": "manager",
+      "department": "Sales",
+      "mfa_enabled": false,
+      "mfa_methods": [],
+      "last_mfa_setup": null,
+      "last_login": "2024-08-18T11:30:00Z",
+      "compliance_status": "NON_COMPLIANT",
+      "violation_type": "MFA_NOT_ENABLED",
+      "days_overdue": 15
+    },
+    {
+      "user_id": "user_004",
+      "email": "alice.brown@example.com",
+      "username": "alice.brown", 
+      "role": "user",
+      "department": "Marketing",
+      "mfa_enabled": true,
+      "mfa_methods": ["sms"],
+      "last_mfa_setup": "2024-07-01T09:15:00Z",
+      "last_login": "2024-08-20T07:30:00Z",
+      "compliance_status": "COMPLIANT"
+    },
+    {
+      "user_id": "user_005",
+      "email": "charlie.davis@example.com",
+      "username": "charlie.davis",
+      "role": "admin",
+      "department": "IT", 
+      "mfa_enabled": false,
+      "mfa_methods": [],
+      "last_mfa_setup": null,
+      "last_login": "2024-08-19T13:20:00Z",
+      "compliance_status": "CRITICAL_NON_COMPLIANT",
+      "violation_type": "ADMIN_MFA_NOT_ENABLED",
+      "days_overdue": 25,
+      "escalated": true
+    },
+    {
+      "user_id": "user_006",
+      "email": "diana.wilson@example.com",
+      "username": "diana.wilson",
+      "role": "developer",
+      "department": "Engineering",
+      "mfa_enabled": true,
+      "mfa_methods": ["push_notification"],
+      "last_mfa_setup": "2024-06-20T15:45:00Z",
+      "last_login": "2024-08-20T10:00:00Z",
+      "compliance_status": "COMPLIANT"
+    }
+  ],
+  "compliance_summary": {
+    "total_users": 6,
+    "compliant_users": 4,
+    "non_compliant_users": 2,
+    "compliance_rate": 66.67,
+    "admin_compliance_rate": 50.0,
+    "critical_violations": 1,
+    "users_by_mfa_method": {
+      "totp": 2,
+      "sms": 1, 
+      "hardware_key": 1,
+      "push_notification": 1,
+      "none": 2
+    },
+    "overdue_users": [
+      {
+        "user_id": "user_003",
+        "username": "bob.wilson",
+        "days_overdue": 15,
+        "severity": "MEDIUM"
+      },
+      {
+        "user_id": "user_005", 
+        "username": "charlie.davis",
+        "days_overdue": 25,
+        "severity": "CRITICAL"
+      }
+    ]
+  },
+  "recommendations": [
+    "Immediately enforce MFA for admin user charlie.davis",
+    "Contact bob.wilson to complete MFA setup within 7 days", 
+    "Consider implementing automated MFA enforcement policy",
+    "Provide MFA setup training for remaining non-compliant users",
+    "Review and strengthen MFA policy for privileged accounts"
+  ],
+  "audit_result": {
+    "overall_compliance": "FAILED",
+    "risk_level": "HIGH",
+    "pass_threshold": 95.0,
+    "actual_compliance": 66.67,
+    "critical_issues": 1,
+    "requires_remediation": true
+  }
+}

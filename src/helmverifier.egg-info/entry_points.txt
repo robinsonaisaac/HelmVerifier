@@ -1,0 +1,4 @@
+[console_scripts]
+helmverifier = helmverifier.cli.main:app
+prover = helmverifier.cli.prover:app
+verifier = helmverifier.cli.verifier:app

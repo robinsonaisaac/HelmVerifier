@@ -1,0 +1,262 @@
+{
+  "type": "s3_security_audit",
+  "version": "1.0",
+  "audit_date": "2024-08-20T15:30:00Z",
+  "aws_account": {
+    "account_id": "123456789012",
+    "account_name": "example-production",
+    "region": "us-east-1",
+    "auditor": "security-audit-tool-v2.1"
+  },
+  "buckets": [
+    {
+      "bucket_name": "example-app-logs",
+      "creation_date": "2024-01-15T10:00:00Z",
+      "region": "us-east-1", 
+      "versioning": {
+        "status": "Enabled",
+        "mfa_delete": "Disabled"
+      },
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": true,
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      },
+      "encryption": {
+        "default_encryption": "AES256",
+        "bucket_key_enabled": true,
+        "kms_key_id": null
+      },
+      "logging": {
+        "enabled": true,
+        "target_bucket": "example-audit-logs",
+        "target_prefix": "s3-access-logs/"
+      },
+      "policy": {
+        "has_bucket_policy": true,
+        "allows_public_read": false,
+        "allows_public_write": false,
+        "principle_of_least_privilege": true
+      },
+      "compliance_status": "COMPLIANT",
+      "security_score": 95,
+      "issues": []
+    },
+    {
+      "bucket_name": "example-public-assets",
+      "creation_date": "2024-02-20T14:30:00Z",
+      "region": "us-east-1",
+      "versioning": {
+        "status": "Suspended",
+        "mfa_delete": "Disabled"
+      },
+      "public_access_block": {
+        "block_public_acls": false,
+        "ignore_public_acls": false,
+        "block_public_policy": false,
+        "restrict_public_buckets": false
+      },
+      "encryption": {
+        "default_encryption": "None",
+        "bucket_key_enabled": false,
+        "kms_key_id": null
+      },
+      "logging": {
+        "enabled": false,
+        "target_bucket": null,
+        "target_prefix": null
+      },
+      "policy": {
+        "has_bucket_policy": true,
+        "allows_public_read": true,
+        "allows_public_write": false,
+        "principle_of_least_privilege": false
+      },
+      "compliance_status": "NON_COMPLIANT",
+      "security_score": 35,
+      "issues": [
+        {
+          "issue_id": "S3-001",
+          "severity": "HIGH",
+          "title": "Encryption Not Enabled",
+          "description": "Bucket does not have default encryption enabled",
+          "remediation": "Enable AES-256 or KMS encryption for bucket"
+        },
+        {
+          "issue_id": "S3-002", 
+          "severity": "MEDIUM",
+          "title": "Access Logging Disabled",
+          "description": "S3 server access logging is not enabled",
+          "remediation": "Enable access logging to monitor bucket activity"
+        },
+        {
+          "issue_id": "S3-003",
+          "severity": "LOW",
+          "title": "Versioning Not Enabled",
+          "description": "Object versioning is not enabled for data protection",
+          "remediation": "Enable versioning to protect against accidental deletion"
+        }
+      ]
+    },
+    {
+      "bucket_name": "example-sensitive-data",
+      "creation_date": "2024-03-10T09:15:00Z",
+      "region": "us-east-1",
+      "versioning": {
+        "status": "Enabled",
+        "mfa_delete": "Enabled"
+      },
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": true, 
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      },
+      "encryption": {
+        "default_encryption": "aws:kms",
+        "bucket_key_enabled": true,
+        "kms_key_id": "arn:aws:kms:us-east-1:123456789012:key/12345678-1234-1234-1234-123456789012"
+      },
+      "logging": {
+        "enabled": true,
+        "target_bucket": "example-audit-logs",
+        "target_prefix": "sensitive-data-access/"
+      },
+      "policy": {
+        "has_bucket_policy": true,
+        "allows_public_read": false,
+        "allows_public_write": false,
+        "principle_of_least_privilege": true,
+        "requires_mfa": true,
+        "ip_restrictions": true
+      },
+      "compliance_status": "COMPLIANT",
+      "security_score": 100,
+      "issues": []
+    },
+    {
+      "bucket_name": "example-backup-storage", 
+      "creation_date": "2024-01-05T16:45:00Z",
+      "region": "us-west-2",
+      "versioning": {
+        "status": "Enabled",
+        "mfa_delete": "Disabled"
+      },
+      "public_access_block": {
+        "block_public_acls": true,
+        "ignore_public_acls": false,
+        "block_public_policy": true,
+        "restrict_public_buckets": true
+      },
+      "encryption": {
+        "default_encryption": "AES256",
+        "bucket_key_enabled": false,
+        "kms_key_id": null
+      },
+      "logging": {
+        "enabled": false,
+        "target_bucket": null,
+        "target_prefix": null
+      },
+      "policy": {
+        "has_bucket_policy": false,
+        "allows_public_read": false,
+        "allows_public_write": false,
+        "principle_of_least_privilege": false
+      },
+      "compliance_status": "NON_COMPLIANT",
+      "security_score": 60,
+      "issues": [
+        {
+          "issue_id": "S3-004",
+          "severity": "MEDIUM", 
+          "title": "No Bucket Policy",
+          "description": "Bucket does not have a security policy defined",
+          "remediation": "Implement explicit bucket policy with least privilege access"
+        },
+        {
+          "issue_id": "S3-005",
+          "severity": "MEDIUM",
+          "title": "Access Logging Disabled", 
+          "description": "S3 server access logging is not enabled for audit trail",
+          "remediation": "Enable access logging for security monitoring"
+        },
+        {
+          "issue_id": "S3-006",
+          "severity": "LOW",
+          "title": "Public ACL Settings",
+          "description": "ignore_public_acls is disabled which may allow public access",
+          "remediation": "Enable ignore_public_acls for additional protection"
+        }
+      ]
+    }
+  ],
+  "audit_summary": {
+    "total_buckets": 4,
+    "compliant_buckets": 2, 
+    "non_compliant_buckets": 2,
+    "compliance_rate": 50.0,
+    "average_security_score": 72.5,
+    "critical_issues": 0,
+    "high_severity_issues": 1,
+    "medium_severity_issues": 3,
+    "low_severity_issues": 2,
+    "total_issues": 6
+  },
+  "security_findings": {
+    "encryption_analysis": {
+      "buckets_with_encryption": 3,
+      "buckets_without_encryption": 1,
+      "kms_encrypted_buckets": 1,
+      "aes256_encrypted_buckets": 2
+    },
+    "access_control_analysis": {
+      "buckets_with_public_access_block": 3,
+      "buckets_with_bucket_policies": 3,
+      "buckets_with_public_read": 1,
+      "buckets_with_public_write": 0
+    },
+    "logging_analysis": {
+      "buckets_with_access_logging": 2,
+      "buckets_without_logging": 2
+    },
+    "versioning_analysis": {
+      "buckets_with_versioning": 3,
+      "buckets_with_mfa_delete": 1
+    }
+  },
+  "recommendations": [
+    "Enable default encryption on example-public-assets bucket",
+    "Implement access logging for example-public-assets and example-backup-storage",
+    "Create comprehensive bucket policies for all buckets",
+    "Consider enabling MFA delete for sensitive buckets",
+    "Review and tighten public access settings where appropriate",
+    "Implement automated compliance monitoring and alerts"
+  ],
+  "compliance_frameworks": {
+    "soc2": {
+      "applicable": true,
+      "compliance_status": "PARTIAL",
+      "missing_controls": ["Access logging", "Comprehensive policies"]
+    },
+    "pci_dss": {
+      "applicable": true,
+      "compliance_status": "NON_COMPLIANT", 
+      "missing_controls": ["Encryption", "Access controls", "Audit logging"]
+    },
+    "hipaa": {
+      "applicable": false,
+      "compliance_status": "N/A",
+      "missing_controls": []
+    }
+  },
+  "audit_result": {
+    "overall_compliance": "FAILED",
+    "risk_level": "MEDIUM",
+    "pass_threshold": 80.0,
+    "actual_score": 72.5,
+    "requires_remediation": true,
+    "remediation_deadline": "2024-09-20T00:00:00Z"
+  }
+}

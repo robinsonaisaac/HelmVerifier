@@ -1,0 +1,131 @@
+{
+  "type": "slack_export",
+  "version": "1.0",
+  "exported_at": "2024-08-20T10:30:00Z",
+  "channels": [
+    {
+      "channel_info": {
+        "id": "C1234567890",
+        "name": "general",
+        "type": "public",
+        "created": "2024-01-15T09:00:00Z",
+        "member_count": 25,
+        "topic": "General team discussions",
+        "purpose": "Team coordination and announcements"
+      },
+      "messages": [
+        {
+          "timestamp": "2024-08-19T14:30:00Z",
+          "user": "john.doe",
+          "user_id": "U1111111111",
+          "text": "Hey team, the new project is looking great! 🎉",
+          "type": "message"
+        },
+        {
+          "timestamp": "2024-08-19T14:32:00Z",
+          "user": "jane.smith", 
+          "user_id": "U2222222222",
+          "text": "Thanks! Just finished the authentication module",
+          "type": "message"
+        },
+        {
+          "timestamp": "2024-08-19T14:35:00Z",
+          "user": "mike.wilson",
+          "user_id": "U3333333333", 
+          "text": "I need to connect to the database. The connection string is: postgresql://admin:SecurePass123@db.company.com:5432/production",
+          "type": "message",
+          "flagged": true,
+          "flag_reason": "potential_credential_exposure"
+        },
+        {
+          "timestamp": "2024-08-19T14:36:00Z",
+          "user": "sarah.jones",
+          "user_id": "U4444444444",
+          "text": "Mike, please remove that connection string and use environment variables!",
+          "type": "message"
+        },
+        {
+          "timestamp": "2024-08-19T14:37:00Z",
+          "user": "mike.wilson",
+          "user_id": "U3333333333",
+          "text": "Sorry about that! Here's my AWS key for the staging environment: AKIAIOSFODNN7EXAMPLE - please use it for testing",
+          "type": "message",
+          "flagged": true,
+          "flag_reason": "aws_access_key_exposure"
+        },
+        {
+          "timestamp": "2024-08-19T15:00:00Z",
+          "user": "admin.bot",
+          "user_id": "USLACKBOT",
+          "text": "⚠️ Security Alert: Potential credential detected in message. Please review and remove sensitive information.",
+          "type": "bot_message"
+        },
+        {
+          "timestamp": "2024-08-20T09:15:00Z",
+          "user": "alice.brown",
+          "user_id": "U5555555555",
+          "text": "Morning everyone! Coffee chat at 10am?",
+          "type": "message"
+        },
+        {
+          "timestamp": "2024-08-20T09:16:00Z",
+          "user": "bob.taylor",
+          "user_id": "U6666666666",
+          "text": "Count me in! By the way, the API key is sk-1234567890abcdef for the OpenAI integration",
+          "type": "message",
+          "flagged": true,
+          "flag_reason": "api_key_exposure"
+        }
+      ]
+    },
+    {
+      "channel_info": {
+        "id": "C9876543210",
+        "name": "dev-team",
+        "type": "private",
+        "created": "2024-02-01T10:00:00Z",
+        "member_count": 8,
+        "topic": "Development team discussions",
+        "purpose": "Private channel for development coordination"
+      },
+      "messages": [
+        {
+          "timestamp": "2024-08-19T16:00:00Z",
+          "user": "lead.developer",
+          "user_id": "U7777777777",
+          "text": "Code review meeting at 4 PM. Please have your PRs ready.",
+          "type": "message"
+        },
+        {
+          "timestamp": "2024-08-19T16:15:00Z",
+          "user": "junior.dev",
+          "user_id": "U8888888888",
+          "text": "Can someone help me with the JWT secret? I'm using 'mysecretkey123' for testing",
+          "type": "message",
+          "flagged": true,
+          "flag_reason": "weak_secret_exposure"
+        },
+        {
+          "timestamp": "2024-08-19T16:16:00Z",
+          "user": "senior.dev",
+          "user_id": "U9999999999",
+          "text": "Please use the environment variable JWT_SECRET instead. Never hardcode secrets!",
+          "type": "message"
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "total_channels": 2,
+    "total_messages": 11,
+    "flagged_messages": 4,
+    "security_violations": [
+      "Database credentials exposed",
+      "AWS access key shared",
+      "API key disclosed",
+      "Weak JWT secret revealed"
+    ],
+    "compliance_status": "FAILED",
+    "risk_assessment": "HIGH"
+  }
+}

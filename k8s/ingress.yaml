@@ -1,0 +1,121 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: helmverifier-ingress
+  namespace: helmverifier
+  labels:
+    app: helmverifier
+    component: ingress
+  annotations:
+    # AWS Load Balancer Controller annotations
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/backend-protocol: HTTP
+    alb.ingress.kubernetes.io/healthcheck-path: /api/v1/health
+    alb.ingress.kubernetes.io/healthcheck-interval-seconds: '30'
+    alb.ingress.kubernetes.io/healthy-threshold-count: '2'
+    alb.ingress.kubernetes.io/unhealthy-threshold-count: '3'
+    
+    # SSL/TLS configuration
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:us-east-1:ACCOUNT:certificate/CERTIFICATE_ID
+    alb.ingress.kubernetes.io/ssl-policy: ELBSecurityPolicy-TLS-1-2-2017-01
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 80}, {"HTTPS": 443}]'
+    alb.ingress.kubernetes.io/ssl-redirect: '443'
+    
+    # Security headers
+    alb.ingress.kubernetes.io/actions.response-headers: |
+      {
+        "type": "response-headers",
+        "responseHeadersConfig": {
+          "customHeaders": {
+            "X-Frame-Options": "DENY",
+            "X-Content-Type-Options": "nosniff",
+            "X-XSS-Protection": "1; mode=block",
+            "Strict-Transport-Security": "max-age=31536000; includeSubDomains",
+            "Content-Security-Policy": "default-src 'self'",
+            "Referrer-Policy": "strict-origin-when-cross-origin"
+          }
+        }
+      }
+    
+    # Rate limiting
+    alb.ingress.kubernetes.io/wafv2-acl-arn: arn:aws:wafv2:us-east-1:ACCOUNT:webacl/helmverifier-waf/ID
+    
+    # Custom error pages
+    alb.ingress.kubernetes.io/actions.custom-error-response: |
+      {
+        "type": "fixed-response",
+        "fixedResponseConfig": {
+          "contentType": "application/json",
+          "statusCode": "503",
+          "messageBody": "{\"error\": \"Service temporarily unavailable\"}"
+        }
+      }
+spec:
+  rules:
+  - host: api.helmverifier.com
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: helmverifier-service
+            port:
+              number: 80
+      - path: /api/v1/verify
+        pathType: Prefix
+        backend:
+          service:
+            name: helmverifier-service
+            port:
+              number: 80
+      - path: /api/v1/health
+        pathType: Prefix
+        backend:
+          service:
+            name: helmverifier-service
+            port:
+              number: 80
+  tls:
+  - hosts:
+    - api.helmverifier.com
+    secretName: helmverifier-tls
+
+---
+# Internal ingress for monitoring and admin endpoints
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: helmverifier-internal-ingress
+  namespace: helmverifier
+  labels:
+    app: helmverifier
+    component: internal-ingress
+  annotations:
+    kubernetes.io/ingress.class: alb
+    alb.ingress.kubernetes.io/scheme: internal
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/backend-protocol: HTTP
+    # Restrict access to internal networks
+    alb.ingress.kubernetes.io/inbound-cidrs: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+spec:
+  rules:
+  - host: internal.helmverifier.com
+    http:
+      paths:
+      - path: /metrics
+        pathType: Prefix
+        backend:
+          service:
+            name: helmverifier-metrics
+            port:
+              number: 9090
+      - path: /docs
+        pathType: Prefix
+        backend:
+          service:
+            name: helmverifier-internal
+            port:
+              number: 8000

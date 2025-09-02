@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HelmVerifier - LLM-Based Zero-Knowledge Verification</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="nav-brand">
+                <h1>🔒 HelmVerifier</h1>
+                <span class="tagline">Zero-Knowledge Verification</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#demo">Live Demo</a></li>
+                <li><a href="#architecture">Architecture</a></li>
+                <li><a href="#scenarios">Scenarios</a></li>
+                <li><a href="#developer">Developer Guide</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h2>Revolutionary Zero-Knowledge Verification</h2>
+                <p class="hero-description">
+                    HelmVerifier leverages the inherent "amnesiac" properties of Large Language Models 
+                    to verify compliance and security without exposing sensitive data.
+                </p>
+                <div class="hero-features">
+                    <div class="feature">
+                        <div class="feature-icon">🧠</div>
+                        <h3>LLM-Powered</h3>
+                        <p>Uses advanced language models for intelligent verification</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🔐</div>
+                        <h3>Zero-Knowledge</h3>
+                        <p>No sensitive data retention or exposure</p>
+                    </div>
+                    <div class="feature">
+                        <div class="feature-icon">🎯</div>
+                        <h3>Multi-Model Consensus</h3>
+                        <p>Enhanced reliability through model agreement</p>
+                    </div>
+                </div>
+                <div class="hero-actions">
+                    <a href="#demo" class="btn btn-primary">Try Live Demo</a>
+                    <a href="#developer" class="btn btn-secondary">Developer Guide</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Demo Section -->
+    <section id="demo" class="demo-section">
+        <div class="container">
+            <h2>Interactive Verification Demo</h2>
+            <p class="section-description">
+                Experience HelmVerifier's capabilities with real scenarios. Select a demo scenario 
+                and watch the verification process in action.
+            </p>
+            
+            <div class="demo-interface">
+                <div class="demo-controls">
+                    <h3>Select Demo Scenario</h3>
+                    <div class="scenario-buttons">
+                        <button class="scenario-btn active" data-scenario="slack">
+                            💬 Slack Secret Detection
+                        </button>
+                        <button class="scenario-btn" data-scenario="mfa">
+                            🔑 MFA Enforcement
+                        </button>
+                        <button class="scenario-btn" data-scenario="s3">
+                            ☁️ S3 Security Audit
+                        </button>
+                        <button class="scenario-btn" data-scenario="soc2">
+                            📋 SOC 2 Compliance
+                        </button>
+                    </div>
+                </div>
+
+                <div class="demo-display">
+                    <div class="verification-flow">
+                        <div class="flow-step" id="step-1">
+                            <div class="step-number">1</div>
+                            <h4>Data Input</h4>
+                            <div class="step-content">
+                                <div id="input-preview" class="code-preview">
+                                    <pre><code id="scenario-data">Loading scenario data...</code></pre>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" id="step-2">
+                            <div class="step-number">2</div>
+                            <h4>Security Processing</h4>
+                            <div class="step-content">
+                                <div class="security-checks">
+                                    <div class="check-item">
+                                        <span class="check-icon">✓</span>
+                                        <span>Input sanitization</span>
+                                    </div>
+                                    <div class="check-item">
+                                        <span class="check-icon">✓</span>
+                                        <span>Memory isolation</span>
+                                    </div>
+                                    <div class="check-item">
+                                        <span class="check-icon">✓</span>
+                                        <span>Size validation</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" id="step-3">
+                            <div class="step-number">3</div>
+                            <h4>LLM Verification</h4>
+                            <div class="step-content">
+                                <div class="llm-processing">
+                                    <div class="model-box">
+                                        <h5>Primary Model: GPT-4</h5>
+                                        <div class="model-status">Processing...</div>
+                                    </div>
+                                    <div class="model-box">
+                                        <h5>Secondary Model: Claude-3</h5>
+                                        <div class="model-status">Processing...</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flow-step" id="step-4">
+                            <div class="step-number">4</div>
+                            <h4>Result & Cleanup</h4>
+                            <div class="step-content">
+                                <div id="verification-result" class="result-display">
+                                    <div class="result-header">
+                                        <span id="compliance-status" class="status-badge">Analyzing...</span>
+                                        <span id="confidence-score" class="confidence">Confidence: --</span>
+                                    </div>
+                                    <div id="result-details" class="result-details">
+                                        Verification in progress...
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="demo-actions">
+                        <button id="run-verification" class="btn btn-primary">Run Verification</button>
+                        <button id="reset-demo" class="btn btn-secondary">Reset</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section id="architecture" class="architecture-section">
+        <div class="container">
+            <h2>System Architecture</h2>
+            <p class="section-description">
+                HelmVerifier implements a secure, isolated verification environment with automatic memory cleanup.
+            </p>
+            
+            <div class="architecture-diagram">
+                <div class="arch-component input-layer">
+                    <h3>Input Layer</h3>
+                    <div class="component-details">
+                        <div class="api-box">FastAPI Service</div>
+                        <div class="cli-box">CLI Interface</div>
+                    </div>
+                </div>
+                
+                <div class="arch-arrow">→</div>
+                
+                <div class="arch-component security-layer">
+                    <h3>Security Layer</h3>
+                    <div class="component-details">
+                        <div class="security-box">Input Sanitizer</div>
+                        <div class="security-box">Memory Manager</div>
+                        <div class="security-box">Rate Limiter</div>
+                    </div>
+                </div>
+                
+                <div class="arch-arrow">→</div>
+                
+                <div class="arch-component processing-layer">
+                    <h3>Processing Layer</h3>
+                    <div class="component-details">
+                        <div class="llm-box primary">Primary LLM</div>
+                        <div class="llm-box secondary">Secondary LLM</div>
+                        <div class="consensus-box">Consensus Engine</div>
+                    </div>
+                </div>
+                
+                <div class="arch-arrow">→</div>
+                
+                <div class="arch-component output-layer">
+                    <h3>Output Layer</h3>
+                    <div class="component-details">
+                        <div class="output-box">Verification Result</div>
+                        <div class="attestation-box">Cryptographic Attestation</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="architecture-features">
+                <div class="arch-feature">
+                    <h4>🔒 Secure Enclave</h4>
+                    <p>Isolated processing environment with no network access during verification</p>
+                </div>
+                <div class="arch-feature">
+                    <h4>🧹 Memory Auto-Purge</h4>
+                    <p>Automatic memory cleanup after each verification to prevent data leakage</p>
+                </div>
+                <div class="arch-feature">
+                    <h4>📊 Consensus Scoring</h4>
+                    <p>Multiple models provide confidence scores for enhanced reliability</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Scenarios Section -->
+    <section id="scenarios" class="scenarios-section">
+        <div class="container">
+            <h2>Verification Scenarios</h2>
+            <p class="section-description">
+                Explore different compliance and security verification scenarios with real-world examples.
+            </p>
+            
+            <div class="scenarios-grid">
+                <div class="scenario-card" data-scenario="slack">
+                    <div class="scenario-icon">💬</div>
+                    <h3>Slack Secret Detection</h3>
+                    <p>Verify that no credentials, API keys, or sensitive information appears in communication channels.</p>
+                    <div class="scenario-stats">
+                        <div class="stat">
+                            <span class="stat-label">Messages Scanned:</span>
+                            <span class="stat-value">847</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Violations Found:</span>
+                            <span class="stat-value violation">3</span>
+                        </div>
+                    </div>
+                    <button class="scenario-details-btn">View Details</button>
+                </div>
+                
+                <div class="scenario-card" data-scenario="mfa">
+                    <div class="scenario-icon">🔑</div>
+                    <h3>MFA Enforcement</h3>
+                    <p>Audit multi-factor authentication compliance across all user accounts and systems.</p>
+                    <div class="scenario-stats">
+                        <div class="stat">
+                            <span class="stat-label">Accounts Audited:</span>
+                            <span class="stat-value">1,247</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">MFA Compliance:</span>
+                            <span class="stat-value compliant">99.2%</span>
+                        </div>
+                    </div>
+                    <button class="scenario-details-btn">View Details</button>
+                </div>
+                
+                <div class="scenario-card" data-scenario="s3">
+                    <div class="scenario-icon">☁️</div>
+                    <h3>S3 Security Audit</h3>
+                    <p>Comprehensive security assessment of AWS S3 bucket configurations and access controls.</p>
+                    <div class="scenario-stats">
+                        <div class="stat">
+                            <span class="stat-label">Buckets Scanned:</span>
+                            <span class="stat-value">12</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Security Score:</span>
+                            <span class="stat-value warning">78%</span>
+                        </div>
+                    </div>
+                    <button class="scenario-details-btn">View Details</button>
+                </div>
+                
+                <div class="scenario-card" data-scenario="soc2">
+                    <div class="scenario-icon">📋</div>
+                    <h3>SOC 2 Compliance</h3>
+                    <p>Comprehensive SOC 2 Type II compliance verification across all trust service criteria.</p>
+                    <div class="scenario-stats">
+                        <div class="stat">
+                            <span class="stat-label">Controls Tested:</span>
+                            <span class="stat-value">156</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-label">Compliance Status:</span>
+                            <span class="stat-value compliant">100%</span>
+                        </div>
+                    </div>
+                    <button class="scenario-details-btn">View Details</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Guide Section -->
+    <section id="developer" class="developer-section">
+        <div class="container">
+            <h2>Developer Integration Guide</h2>
+            <p class="section-description">
+                Get started with HelmVerifier in your applications using our APIs and CLI tools.
+            </p>
+            
+            <div class="integration-tabs">
+                <div class="tab-buttons">
+                    <button class="tab-btn active" data-tab="quickstart">Quick Start</button>
+                    <button class="tab-btn" data-tab="api">API Reference</button>
+                    <button class="tab-btn" data-tab="cli">CLI Usage</button>
+                    <button class="tab-btn" data-tab="docker">Docker Deploy</button>
+                </div>
+                
+                <div class="tab-content">
+                    <div id="quickstart-tab" class="tab-panel active">
+                        <h3>Quick Start Installation</h3>
+                        <div class="code-example">
+                            <pre><code># Clone and setup HelmVerifier
+git clone https://github.com/your-org/helmverifier.git
+cd helmverifier
+
+# Create virtual environment
+python -m venv venv
+source venv/bin/activate
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure environment
+cp .env.example .env
+# Edit .env with your API keys
+
+# Run verification service
+python -m helmverifier.api.main</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div id="api-tab" class="tab-panel">
+                        <h3>API Verification Example</h3>
+                        <div class="code-example">
+                            <pre><code># POST /api/v1/verify
+curl -X POST http://localhost:8000/api/v1/verify \
+  -H "Content-Type: application/json" \
+  -d '{
+    "data": "base64_encoded_data",
+    "rules": "No credential patterns in messages",
+    "options": {
+      "confidence_threshold": 0.8,
+      "require_consensus": true
+    }
+  }'
+
+# Response
+{
+  "compliance_achieved": false,
+  "confidence": 0.94,
+  "risk_level": "HIGH",
+  "summary": "Found 3 potential credential exposures",
+  "details": {
+    "controls_passed": 12,
+    "controls_failed": 3,
+    "controls_total": 15
+  }
+}</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div id="cli-tab" class="tab-panel">
+                        <h3>Command Line Interface</h3>
+                        <div class="code-example">
+                            <pre><code># Run verification with CLI
+python -m helmverifier.cli.prover \
+  --data ./demo_data/slack_export.json \
+  --rules "No credential patterns in messages" \
+  --output ./verification_result.json
+
+# View results
+python -m helmverifier.cli.verifier \
+  --result ./verification_result.json
+
+# Run interactive demo
+python -m helmverifier.demo.interactive
+
+# Run specific scenario
+python -m helmverifier.demo.scenarios --scenario slack</code></pre>
+                        </div>
+                    </div>
+                    
+                    <div id="docker-tab" class="tab-panel">
+                        <h3>Docker Deployment</h3>
+                        <div class="code-example">
+                            <pre><code># Build and run with Docker
+docker build -t helmverifier:latest .
+
+docker run -d \
+  --name helmverifier \
+  --network none \
+  --memory 4g \
+  --cpus 2 \
+  -p 8000:8000 \
+  -e OPENAI_API_KEY=your_key \
+  helmverifier:latest
+
+# Kubernetes deployment
+kubectl apply -f k8s/
+kubectl get pods -l app=helmverifier</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="integration-features">
+                <div class="feature-box">
+                    <h4>🚀 Easy Integration</h4>
+                    <p>RESTful API and Python CLI for seamless integration into existing workflows</p>
+                </div>
+                <div class="feature-box">
+                    <h4>📊 Rich Responses</h4>
+                    <p>Detailed verification results with confidence scores and explanations</p>
+                </div>
+                <div class="feature-box">
+                    <h4>🔧 Configurable</h4>
+                    <p>Flexible configuration options for different security and compliance requirements</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>HelmVerifier</h3>
+                    <p>Zero-Knowledge Verification using Large Language Models</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Documentation</h4>
+                    <ul>
+                        <li><a href="#developer">Developer Guide</a></li>
+                        <li><a href="#architecture">Architecture</a></li>
+                        <li><a href="#scenarios">Demo Scenarios</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Security</h4>
+                    <ul>
+                        <li><a href="#">Security Model</a></li>
+                        <li><a href="#">Audit Reports</a></li>
+                        <li><a href="#">Best Practices</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul>
+                        <li><a href="#">GitHub Repository</a></li>
+                        <li><a href="#">Issue Tracker</a></li>
+                        <li><a href="#">Contributing</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 HelmVerifier. Open source under MIT License.</p>
+                <p><strong>⚠️ Proof of Concept:</strong> Not recommended for production use without thorough security review.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

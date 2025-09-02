@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: helmverifier
+  labels:
+    name: helmverifier
+    app: helmverifier
+    tier: application
+  annotations:
+    # Security annotations
+    pod-security.kubernetes.io/enforce: restricted
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted
+    
+    # Network policies
+    network-policy.kubernetes.io/ingress: "restricted"
+    network-policy.kubernetes.io/egress: "restricted"
